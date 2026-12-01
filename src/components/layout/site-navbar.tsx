@@ -9,6 +9,7 @@ import { localeStorageKey, supportedLocales } from "@/lib/locale";
 
 const sectionLinks = [
   { href: "#work", key: "work" },
+  { href: "#ai-engineering", key: "aiEngineering" },
   { href: "#experience", key: "experience" },
   { href: "#about", key: "about" },
   { href: "#contact", key: "contact" },
@@ -31,14 +32,16 @@ const menuItemOpenDelayClasses = [
   "delay-[105ms]",
   "delay-[140ms]",
   "delay-[175ms]",
+  "delay-[210ms]",
 ] as const;
-const desktopMenuMediaQuery = "(min-width: 48rem)";
+const desktopMenuMediaQuery = "(min-width: 64rem)";
 const mainContentId = "main-content";
 const mobileMenuFocusableSelector = "a[href], button:not(:disabled)";
 
 const navCopy = {
   es: {
     about: "Sobre mí",
+    aiEngineering: "AI Engineering",
     closeMenu: "Cerrar menu",
     contact: "Contacto",
     current: "actual",
@@ -50,6 +53,7 @@ const navCopy = {
   },
   en: {
     about: "About",
+    aiEngineering: "AI Engineering",
     closeMenu: "Close menu",
     contact: "Contact",
     current: "current",
@@ -63,6 +67,7 @@ const navCopy = {
   Locale,
   Record<
     | "about"
+    | "aiEngineering"
     | "closeMenu"
     | "contact"
     | "current"
@@ -188,8 +193,8 @@ export function SiteNavbar({ locale }: SiteNavbarProps) {
     ? "transition-[background-color,border-radius,border-color] duration-[580ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
     : "transition-none";
   const desktopNavLayoutClass = isInitialTopGeometry
-    ? "md:flex md:justify-center"
-    : "md:block";
+    ? "lg:flex lg:justify-center"
+    : "lg:block";
   const brandPositionClass = isInitialTopGeometry
     ? "relative"
     : "absolute left-0 top-0";
@@ -300,7 +305,7 @@ export function SiteNavbar({ locale }: SiteNavbarProps) {
     }
 
     const sectionTargets = sectionLinks.flatMap((link) => {
-      const element = document.getElementById(link.key);
+      const element = document.getElementById(link.href.slice(1));
 
       return element ? [{ element, key: link.key }] : [];
     });
@@ -462,7 +467,7 @@ export function SiteNavbar({ locale }: SiteNavbarProps) {
       <header className="sticky top-0 z-50 px-3 py-3 sm:px-5 lg:px-8">
         <span
           aria-hidden="true"
-          className={`pointer-events-none fixed inset-0 z-40 bg-[rgba(20,5,9,0.32)] backdrop-blur-[10px] transition-opacity duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${
+          className={`pointer-events-none fixed inset-0 z-40 bg-[rgba(20,5,9,0.32)] backdrop-blur-[10px] transition-opacity duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden ${
             isMenuOpen ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -543,7 +548,7 @@ export function SiteNavbar({ locale }: SiteNavbarProps) {
           </div>
         </div>
 
-        <div className="relative z-50 mx-auto w-full max-w-6xl md:hidden">
+        <div className="relative z-50 mx-auto w-full max-w-6xl lg:hidden">
           <div
             className={`flex min-h-14 items-center justify-between gap-4 border-b px-2 text-zinc-100 sm:px-3 ${
               isAtTop

@@ -1,4 +1,5 @@
 import type {
+  WinterAiEngineering,
   WinterCertification,
   WinterEducation,
   WinterExperience,
@@ -11,6 +12,27 @@ import type {
   WinterProjectLink,
   WinterTechnicalEvidence,
 } from "./types";
+
+function serializeAiEngineering(knowledge: WinterAiEngineering) {
+  const lines = ["[AI_ENGINEERING]"];
+
+  appendLine(lines, "Training", knowledge.training);
+  appendList(lines, "Assessed results", knowledge.results);
+  appendLine(lines, "Capability domains", compactList(knowledge.capabilityDomains));
+  appendList(lines, "Evidence limits", knowledge.evidenceNotes);
+  appendLine(lines, "Paint Agent", knowledge.paintAgent);
+  appendList(
+    lines,
+    "Google Cloud Skill Badges",
+    knowledge.credentials.map(
+      (credential) =>
+        `${credential.name} (${credential.level}, ${credential.issued})`,
+    ),
+  );
+  appendLine(lines, "Credly profile", knowledge.credlyProfile);
+
+  return lines.join("\n");
+}
 
 const projectLinkLabels: Record<WinterProjectLink["type"], string> = {
   backendRepository: "Backend repository",
@@ -292,7 +314,6 @@ function serializeTechnologies(knowledge: WinterKnowledge) {
     "From projects",
     compactList(knowledge.technologies.fromProjects),
   );
-
   return lines.join("\n");
 }
 
@@ -310,6 +331,7 @@ export function serializeWinterKnowledge(knowledge: WinterKnowledge) {
     serializeLanguages(knowledge.languages),
     serializeExperience(knowledge.experience),
     serializeProjects(knowledge.projects),
+    serializeAiEngineering(knowledge.aiEngineering),
     serializeTechnologies(knowledge),
   ]
     .filter(isSerializedSection)

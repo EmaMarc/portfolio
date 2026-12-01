@@ -13,7 +13,7 @@ Objetivo:
 - mantener una base simple, performante, accesible, SEO-friendly y lista para evolucionar;
 - mostrar trabajo real con estandares de produccion, no un demo generico.
 
-El portfolio tendra soporte para contenido en espanol e ingles en un hito futuro.
+El portfolio ya ofrece contenido localizado en espanol e ingles mediante rutas ES/EN.
 
 ## Stack actual
 
@@ -143,15 +143,13 @@ Usar las APIs de metadata de Next.js para:
 - Twitter metadata;
 - robots;
 - sitemap;
-- metadata localizada ES/EN cuando exista el hito bilingue.
+- metadata localizada ES/EN.
 
 No dejar metadata placeholder en produccion.
 
 ## Contenido ES / EN
 
-El soporte bilingue sera un hito futuro.
-
-No implementar una solucion compleja de internacionalizacion antes de necesitarla. Cuando llegue ese hito, decidir la arquitectura considerando SEO, App Router, URLs localizadas, mantenibilidad y simplicidad.
+El soporte bilingue usa rutas localizadas bajo App Router y contenido ES/EN en `src/content/portfolio/`. Mantener esta arquitectura simple y consistente al incorporar contenido nuevo.
 
 ## Seguridad
 
@@ -207,13 +205,7 @@ La carpeta:
 
 `src/components/visual-effects/portfolio-atmosphere/`
 
-contiene las versiones visuales finales aprobadas de:
-
-- Ambient Light;
-- Edge Mist;
-- Aura Smoke Cursor.
-
-No recalibrar ni modificar colores, tamanos, timings, keyframes, pool, DPR, responsive o `prefers-reduced-motion` salvo que exista un pedido explicito, un bug o un problema real de performance/accesibilidad.
+mantiene la infraestructura del fondo base del portfolio. Conservar sus colores y capas estaticas salvo pedido explicito, bug o problema real de performance/accesibilidad.
 
 No documentar ni arrastrar experimentos descartados del Background Lab.
 
