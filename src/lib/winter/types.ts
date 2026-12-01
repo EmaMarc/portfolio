@@ -111,7 +111,22 @@ export type WinterTechnologyIndex = {
   fromProjects: readonly string[];
 };
 
+export type WinterAiEngineering = {
+  paintAgent: string;
+  capabilityDomains: readonly string[];
+  credentials: readonly {
+    issued: string;
+    level: string;
+    name: string;
+  }[];
+  credlyProfile: string;
+  evidenceNotes: readonly string[];
+  results: readonly string[];
+  training: string;
+};
+
 export type WinterKnowledge = {
+  aiEngineering: WinterAiEngineering;
   certifications: readonly WinterCertification[];
   contact: WinterContact;
   education: readonly WinterEducation[];

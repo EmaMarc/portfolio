@@ -1,10 +1,9 @@
 # Portfolio Atmosphere
 
-Feature visual portable con:
+Infraestructura visual portable para el fondo base:
 
-- Ambient Light en calibracion Showcase.
-- Edge Mist en calibracion Cinematic final para Atmosphere.
-- Aura Smoke Cursor final en Canvas 2D.
+- Fondo oscuro del portfolio.
+- Base Wash y Top Highlight estaticos.
 
 ## Requisitos
 
@@ -38,6 +37,6 @@ Montar el fondo antes del contenido:
 
 `PortfolioAtmosphere` usa `position: fixed`, `z-index: 0`, `pointer-events: none` y `aria-hidden`. El contenido debe quedar por encima con un z-index mayor.
 
-En mobile, Edge Mist se reduce a 4 masas y Aura Smoke no se inicializa en punteros touch/coarse. Con `prefers-reduced-motion: reduce`, Ambient y Edge quedan estaticos y Aura Smoke no se muestra.
+No monta efectos animados ni captura eventos del puntero. El parallax de la flor pertenece a `LycorisAtmosphere`.
 
 No requiere reglas CSS externas: `portfolio-atmosphere.module.css` se importa desde los componentes.

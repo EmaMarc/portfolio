@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AiEngineeringSection } from "@/components/sections/ai-engineering-section";
 import {
   ArrowUpIcon,
   CertificateIcon,
@@ -161,7 +162,7 @@ const heroCopy = {
   },
 } satisfies Record<Locale, Record<"intro" | "roleLabel", string>>;
 
-const heroRoles = ["Frontend", "Full Stack", "Web & Mobile"] as const;
+const heroRoles = ["Full Stack", "Web & Mobile", "AI Engineering"] as const;
 
 const aboutStoryCopy = {
   es: {
@@ -1762,6 +1763,7 @@ export function PortfolioHome({ locale }: PortfolioHomeProps) {
       <HeroSection locale={locale} />
       <WinterSection locale={locale} />
       <WorkSection locale={locale} />
+      <AiEngineeringSection locale={locale} />
       <ExperienceSection locale={locale} />
       <AboutContactSection locale={locale} />
       <PortfolioFooter locale={locale} />

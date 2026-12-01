@@ -7,6 +7,7 @@ import {
   type Project,
   type ProjectLinkKey,
 } from "@/content/portfolio";
+import { aiEngineering } from "@/content/portfolio/ai-engineering";
 import type {
   WinterContact,
   WinterKnowledge,
@@ -79,6 +80,7 @@ function collectUniqueTechnologies(
 }
 
 function buildTechnologyIndex(): WinterTechnologyIndex {
+  const fromAiEngineering = [...aiEngineering.technologies];
   const fromExperience = collectUniqueTechnologies(
     experiences.map((experience) => experience.technologies),
   );
@@ -87,7 +89,11 @@ function buildTechnologyIndex(): WinterTechnologyIndex {
   );
 
   return {
-    all: collectUniqueTechnologies([fromExperience, fromProjects]),
+    all: collectUniqueTechnologies([
+      fromExperience,
+      fromProjects,
+      fromAiEngineering,
+    ]),
     fromExperience,
     fromProjects,
   };
@@ -172,6 +178,28 @@ function buildProject(project: Project, locale: Locale): WinterProject {
 
 export function buildWinterKnowledge(locale: Locale): WinterKnowledge {
   return {
+    aiEngineering: {
+      paintAgent: `${aiEngineering.paintAgent.summary[locale]} ${aiEngineering.paintAgent.environment[locale]}`,
+      capabilityDomains: aiEngineering.capabilities.map(
+        (capability) => capability.title[locale],
+      ),
+      credentials: aiEngineering.credentials.map((credential) => ({
+        issued: credential.issued,
+        level: credential.level,
+        name: credential.name,
+      })),
+      credlyProfile: aiEngineering.credlyProfile,
+      evidenceNotes: aiEngineering.capabilities
+        .filter(
+          (capability) =>
+            capability.id === "knowledge" || capability.id === "operations",
+        )
+        .map((capability) => capability.detail[locale]),
+      results: aiEngineering.gear.results.map(
+        (result) => `${result.name}: ${result.score}`,
+      ),
+      training: aiEngineering.gear.description[locale],
+    },
     certifications: profile.certifications.map((certification) => ({
       hours: getCertificationHours(certification),
       id: certification.id,

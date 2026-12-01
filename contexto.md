@@ -49,7 +49,7 @@ Dev dependencies:
 
 Librerías adicionales relevantes:
 
-- Animaciones: no hay librería externa; solo CSS module y Canvas propio en `PortfolioAtmosphere`.
+- Fondo base: CSS Module en `PortfolioAtmosphere`; el parallax de la flor pertenece a `LycorisAtmosphere`.
 - UI components: no existe librería.
 - Icons: no existe librería.
 - Localization/i18n: no existe librería.
@@ -92,9 +92,6 @@ Librerías adicionales relevantes:
    │  └─ visual-effects/
    │     └─ portfolio-atmosphere/
    │        ├─ README.md
-   │        ├─ ambient-light.tsx
-   │        ├─ aura-smoke-cursor.tsx
-   │        ├─ edge-mist.tsx
    │        ├─ index.ts
    │        ├─ portfolio-atmosphere.module.css
    │        └─ portfolio-atmosphere.tsx
@@ -173,10 +170,7 @@ Componentes actuales en `src/components`:
 
 | Ruta | Componente | Server/Client | Responsabilidad |
 |---|---|---|---|
-| `visual-effects/portfolio-atmosphere/portfolio-atmosphere.tsx` | `PortfolioAtmosphere` | Server | Wrapper decorativo global; monta Ambient Light, Base Wash, Top Highlight, Edge Mist y Aura Smoke Cursor. |
-| `visual-effects/portfolio-atmosphere/ambient-light.tsx` | `AmbientLight` | Server | Renderiza 4 masas de luz como DOM/CSS. |
-| `visual-effects/portfolio-atmosphere/edge-mist.tsx` | `EdgeMist` | Server | Renderiza 6 masas de niebla en bordes con wrappers drift/breath. |
-| `visual-effects/portfolio-atmosphere/aura-smoke-cursor.tsx` | `AuraSmokeCursor` | Client | Canvas 2D interactivo asociado al cursor/pointer. |
+| `visual-effects/portfolio-atmosphere/portfolio-atmosphere.tsx` | `PortfolioAtmosphere` | Server | Infraestructura del fondo base; monta Base Wash y Top Highlight. |
 | `visual-effects/portfolio-atmosphere/index.ts` | barrel | N/A | Exporta `PortfolioAtmosphere`. |
 
 No existen componentes de navegación, secciones, cards, project UI, providers ni UI primitives.
@@ -188,9 +182,6 @@ No existen componentes de navegación, secciones, cards, project UI, providers n
 ```txt
 src/components/visual-effects/portfolio-atmosphere/
 ├─ README.md
-├─ ambient-light.tsx
-├─ aura-smoke-cursor.tsx
-├─ edge-mist.tsx
 ├─ index.ts
 ├─ portfolio-atmosphere.module.css
 └─ portfolio-atmosphere.tsx
@@ -198,7 +189,7 @@ src/components/visual-effects/portfolio-atmosphere/
 
 Integración:
 
-- Importado en `src/app/layout.tsx`.
+- Importado en `src/app/[locale]/layout.tsx`.
 - Montado globalmente antes de `children`.
 - El contenido queda por encima mediante wrapper `relative z-10`.
 
@@ -206,11 +197,8 @@ Implementación:
 
 - `PortfolioAtmosphere` renderiza:
   - `<div aria-hidden="true" className={styles.root}>`
-  - `AmbientLight`
   - `baseWash`
   - `topHighlight`
-  - `EdgeMist`
-  - `AuraSmokeCursor`
 - `root` usa:
   - `position: fixed`
   - `inset: 0`
@@ -218,60 +206,17 @@ Implementación:
   - `overflow: hidden`
   - `pointer-events: none`
   - `isolation: isolate`
-  - fondo dark/burgundy por gradiente.
+  - fondo oscuro neutro por gradiente.
 
 Tecnologías visuales usadas:
 
-- DOM + CSS gradients/keyframes para Ambient Light y Edge Mist.
-- Canvas 2D para Aura Smoke Cursor.
+- CSS estático para el fondo base.
 - No SVG dinámico.
 - No librerías externas.
 
-Client Component:
-
-- Solo `aura-smoke-cursor.tsx` tiene `"use client"`.
-
-Browser APIs usadas por Aura:
-
-- `document.createElement("canvas")`
-- `canvas.getContext("2d", { alpha: true })`
-- `window.matchMedia("(pointer: fine)")`
-- `window.matchMedia("(prefers-reduced-motion: reduce)")`
-- `window.requestAnimationFrame`
-- `window.cancelAnimationFrame`
-- `performance.now`
-- `window.addEventListener`
-- `document.addEventListener`
-- `document.hidden`
-
-Eventos:
-
-- `pointermove`
-- `pointerleave`
-- `resize`
-- `blur`
-- `visibilitychange`
-- listeners `change` sobre media queries.
-
-Reduced motion:
-
-- JS no habilita Aura si `prefers-reduced-motion: reduce`.
-- CSS desactiva animaciones de Ambient/Edge.
-- CSS oculta `.auraSmokeCursorCanvas`.
-
 Performance observable:
 
-- No usa React state por frame.
-- Usa refs y variables internas.
-- `PUFF_COUNT = 16`.
-- `CANVAS_DPR = 1`.
-- RAF solo se mantiene si hay aura/puffs vivos.
-- Limpieza de listeners en cleanup.
 - `pointer-events: none`.
-- En mobile `max-width: 640px` oculta top/bottom Edge Mist.
-- Aura se muestra solo con `@media (pointer: fine)` y además ignora `event.pointerType === "touch"`.
-
-No se modificó ni recalibró nada.
 
 ## Content Model
 
@@ -449,7 +394,6 @@ Automatic detection:
 Hydration strategy:
 
 - No existe estrategia de hidratación para i18n.
-- La única hidratación/client JS observable pertenece a `AuraSmokeCursor`.
 
 Dato relevante: `html lang="en"` está fijo en `layout.tsx`.
 
@@ -465,10 +409,7 @@ Implemented:
   - `--font-mono`
 - Dark mode básico por `prefers-color-scheme`.
 - Homepage starter usa utilidades responsive `sm:` y `md:`.
-- `PortfolioAtmosphere` tiene media queries propias:
-  - `@media (pointer: fine)`
-  - `@media (max-width: 640px)`
-  - `@media (prefers-reduced-motion: reduce)`
+- `PortfolioAtmosphere` no define media queries ni animaciones propias.
 
 Not yet defined:
 
@@ -484,7 +425,7 @@ Not yet defined:
 Colores actuales:
 
 - Globales starter: blanco/negro y dark mode básico.
-- PortfolioAtmosphere: fondo oscuro con acentos burgundy/red.
+- PortfolioAtmosphere: fondo oscuro neutro.
 - Starter page: negro/zinc/Tailwind defaults.
 
 ## Assets
@@ -546,9 +487,8 @@ Observable/implementado:
 - Imágenes starter tienen `alt`.
 - Links externos usan `target="_blank"` con `rel="noopener noreferrer"`.
 - `PortfolioAtmosphere` usa `aria-hidden="true"`.
-- Canvas de Aura usa `aria-hidden="true"`.
 - Fondo decorativo usa `pointer-events: none`.
-- `prefers-reduced-motion` está contemplado en PortfolioAtmosphere.
+- PortfolioAtmosphere no anima; no requiere variante de `prefers-reduced-motion`.
 
 No observable/no implementado aún:
 
@@ -561,28 +501,6 @@ No observable/no implementado aún:
 - auditoría de contraste de UI final
 - alt texts reales para assets del portfolio
 - estructura semántica final del portfolio
-
-## Client vs Server Components
-
-Archivos con `"use client"`:
-
-- `src/components/visual-effects/portfolio-atmosphere/aura-smoke-cursor.tsx`
-
-Motivo aparente:
-
-- usa `useEffect`, `useRef`, Canvas, pointer events, `matchMedia`, RAF y APIs de `window/document`.
-
-Server Components por defecto:
-
-- `src/app/layout.tsx`
-- `src/app/page.tsx`
-- `src/components/visual-effects/portfolio-atmosphere/portfolio-atmosphere.tsx`
-- `ambient-light.tsx`
-- `edge-mist.tsx`
-
-No existe provider global Client.
-
-La página principal no depende innecesariamente del cliente hoy; el único cliente es el efecto visual Aura.
 
 ## Relevant Configuration
 
